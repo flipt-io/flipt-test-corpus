@@ -99,6 +99,74 @@ flags:
           distributions:
             - variant: future
               rollout: 100
+    - key: flag_variant_datetime_date_only
+      name: flag_variant_datetime_date_only
+      type: VARIANT_FLAG_TYPE
+      enabled: true
+      variants:
+        - key: match
+          name: match
+        - default: true
+          key: nomatch
+          name: nomatch
+      rules:
+        - segment:
+            keys:
+                - seg_datetime_date_only
+          distributions:
+            - variant: match
+              rollout: 100
+    - key: flag_variant_string_empty
+      name: flag_variant_string_empty
+      type: VARIANT_FLAG_TYPE
+      enabled: true
+      variants:
+        - key: empty
+          name: empty
+        - default: true
+          key: notempty
+          name: notempty
+      rules:
+        - segment:
+            keys:
+                - seg_string_empty
+          distributions:
+            - variant: empty
+              rollout: 100
+    - key: flag_variant_number_present
+      name: flag_variant_number_present
+      type: VARIANT_FLAG_TYPE
+      enabled: true
+      variants:
+        - key: present
+          name: present
+        - default: true
+          key: missing
+          name: missing
+      rules:
+        - segment:
+            keys:
+                - seg_number_present
+          distributions:
+            - variant: present
+              rollout: 100
+    - key: flag_variant_datetime_notpresent
+      name: flag_variant_datetime_notpresent
+      type: VARIANT_FLAG_TYPE
+      enabled: true
+      variants:
+        - key: notpresent
+          name: notpresent
+        - default: true
+          key: present
+          name: present
+      rules:
+        - segment:
+            keys:
+                - seg_datetime_notpresent
+          distributions:
+            - variant: notpresent
+              rollout: 100
     - key: flag_variant_entity_prefix
       name: flag_variant_entity_prefix
       type: VARIANT_FLAG_TYPE
@@ -259,6 +327,38 @@ segments:
           property: ts
           operator: gt
           value: "2024-01-01T00:00:00Z"
+      match_type: ANY_MATCH_TYPE
+    - key: seg_datetime_date_only
+      name: seg_datetime_date_only
+      constraints:
+        - type: DATETIME_COMPARISON_TYPE
+          property: ts
+          operator: eq
+          value: "2024-01-01"
+      match_type: ANY_MATCH_TYPE
+    - key: seg_string_empty
+      name: seg_string_empty
+      constraints:
+        - type: STRING_COMPARISON_TYPE
+          property: note
+          operator: empty
+          value: ""
+      match_type: ANY_MATCH_TYPE
+    - key: seg_number_present
+      name: seg_number_present
+      constraints:
+        - type: NUMBER_COMPARISON_TYPE
+          property: age
+          operator: present
+          value: ""
+      match_type: ANY_MATCH_TYPE
+    - key: seg_datetime_notpresent
+      name: seg_datetime_notpresent
+      constraints:
+        - type: DATETIME_COMPARISON_TYPE
+          property: ts
+          operator: notpresent
+          value: ""
       match_type: ANY_MATCH_TYPE
     - key: seg_entity_prefix
       name: seg_entity_prefix
