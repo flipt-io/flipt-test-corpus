@@ -74,7 +74,8 @@ flags:
       variants:
         - key: enabled
           name: enabled
-        - key: disabled
+        - default: true
+          key: disabled
           name: disabled
       rules:
         - segment:
@@ -82,6 +83,23 @@ flags:
                 - seg_boolean_true
           distributions:
             - variant: enabled
+              rollout: 100
+    - key: flag_variant_boolean_false
+      name: flag_variant_boolean_false
+      type: VARIANT_FLAG_TYPE
+      enabled: true
+      variants:
+        - key: match
+          name: match
+        - default: true
+          key: nomatch
+          name: nomatch
+      rules:
+        - segment:
+            keys:
+                - seg_boolean_false
+          distributions:
+            - variant: match
               rollout: 100
     - key: flag_variant_datetime_gt
       name: flag_variant_datetime_gt
@@ -319,6 +337,14 @@ segments:
           property: beta
           operator: "true"
           value: "true"
+      match_type: ANY_MATCH_TYPE
+    - key: seg_boolean_false
+      name: seg_boolean_false
+      constraints:
+        - type: BOOLEAN_COMPARISON_TYPE
+          property: beta
+          operator: "false"
+          value: "false"
       match_type: ANY_MATCH_TYPE
     - key: seg_datetime_gt
       name: seg_datetime_gt
