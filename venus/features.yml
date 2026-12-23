@@ -285,6 +285,33 @@ flags:
               rollout: 33.33
             - variant: variant3
               rollout: 33.33
+    - key: flag_distribution_bucket_truncation
+      name: flag_distribution_bucket_truncation
+      type: VARIANT_FLAG_TYPE
+      description: Flag Distribution Bucket Truncation
+      enabled: true
+      variants:
+        - key: variant1
+          name: variant 1
+          attachment: {}
+        - key: variant2
+          name: variant 2
+          attachment: {}
+        - key: variant3
+          name: variant 3
+          attachment: {}
+      rules:
+        - segment:
+            keys:
+                - seg_bucket_truncation
+            operator: OR_SEGMENT_OPERATOR
+          distributions:
+            - variant: variant1
+              rollout: 33.33
+            - variant: variant2
+              rollout: 33.33
+            - variant: variant3
+              rollout: 33.34
     - key: flag_no_distribution
       name: flag_no_distribution
       type: VARIANT_FLAG_TYPE
@@ -426,6 +453,10 @@ segments:
           property: target
           operator: eq
           value: "yes"
+      match_type: ALL_MATCH_TYPE
+    - key: seg_bucket_truncation
+      name: seg_bucket_truncation
+      description: Segment Distribution Bucket Truncation
       match_type: ALL_MATCH_TYPE
     - key: seg_no_dist
       name: ' seg_no_dist'
